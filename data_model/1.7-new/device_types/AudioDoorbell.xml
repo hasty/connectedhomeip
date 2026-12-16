@@ -63,22 +63,6 @@ Davis, CA 95616, USA
     <revision revision="2" summary="Remove superset"/>
   </revisionHistory>
   <classification class="simple" scope="endpoint"/>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="TLSCertificatesCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="PowerSourceCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="TimeSyncWithNTPCCond">
-        <optionalConform/>
-      </conditionRequirement>
-      <conditionRequirement name="TLSClientCond">
-        <optionalConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0003" name="Identify" side="server">
       <mandatoryConform/>
@@ -119,4 +103,22 @@ Davis, CA 95616, USA
       <mandatoryConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node" location="root">
+      <conditionRequirements>
+        <conditionRequirement name="TLSCertificatesCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="PowerSourceCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="TimeSyncWithNTPCCond">
+          <optionalConform/>
+        </conditionRequirement>
+        <conditionRequirement name="TLSClientCond">
+          <optionalConform/>
+        </conditionRequirement>
+      </conditionRequirements>
+    </deviceType>
+  </composedDeviceTypes>
 </deviceType>

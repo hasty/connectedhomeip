@@ -67,28 +67,6 @@ Davis, CA 95616, USA
     <condition name="AmbientContextSensingCond" summary="The device has ambient sensing functionality for local video sources"/>
     <condition name="AVAnalysisCond" summary="The device has functionality to control generated analysis events for detected contexts"/>
   </conditions>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="TLSCertificatesCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="PowerSourceCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="TimeSyncWithNTPCCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="TimeSyncWithClientCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="TimeSyncWithTZCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="TLSClientCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0003" name="Identify" side="server">
       <optionalConform/>
@@ -163,4 +141,31 @@ Davis, CA 95616, USA
       </features>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <deviceType deviceTypeId="0x0107" deviceTypeName="Occupancy Sensor" location="child">
+      <optionalConform/>
+    </deviceType>
+    <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node" location="root">
+      <conditionRequirements>
+        <conditionRequirement name="TLSCertificatesCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="PowerSourceCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="TimeSyncWithNTPCCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="TimeSyncWithClientCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="TimeSyncWithTZCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="TLSClientCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+      </conditionRequirements>
+    </deviceType>
+  </composedDeviceTypes>
 </deviceType>

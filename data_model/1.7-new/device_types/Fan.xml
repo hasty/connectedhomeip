@@ -66,13 +66,6 @@ Davis, CA 95616, USA
     <revision revision="5" summary="Added Groupcast condition requirement"/>
   </revisionHistory>
   <classification class="simple" scope="endpoint"/>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="GroupcastListenerCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0003" name="Identify" side="server">
       <mandatoryConform/>
@@ -87,4 +80,16 @@ Davis, CA 95616, USA
       <mandatoryConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node" location="root">
+      <conditionRequirements>
+        <conditionRequirement name="GroupcastListenerCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+      </conditionRequirements>
+    </deviceType>
+    <deviceType deviceTypeId="0x0301" deviceTypeName="Thermostat" location="child">
+      <optionalConform/>
+    </deviceType>
+  </composedDeviceTypes>
 </deviceType>

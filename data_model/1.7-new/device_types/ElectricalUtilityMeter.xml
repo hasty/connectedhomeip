@@ -62,16 +62,18 @@ Davis, CA 95616, USA
     <revision revision="1" summary="Initial release"/>
   </revisionHistory>
   <classification superset="Meter Reference Point" class="simple" scope="endpoint"/>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="TimeSyncCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0B06" name="Meter Identification" side="server">
       <mandatoryConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node" location="root">
+      <conditionRequirements>
+        <conditionRequirement name="TimeSyncCond">
+          <mandatoryConform/>
+        </conditionRequirement>
+      </conditionRequirements>
+    </deviceType>
+  </composedDeviceTypes>
 </deviceType>

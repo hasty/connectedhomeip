@@ -65,33 +65,6 @@ Davis, CA 95616, USA
     <revision revision="4" summary="Added optional Thread Border Router Diagnostics cluster. Added DNS-SD Infrastructure Service requirements."/>
   </revisionHistory>
   <classification class="simple" scope="endpoint"/>
-  <conditionRequirements>
-    <deviceType name="Base Device Type">
-      <conditionRequirement name="IP">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="IPv4">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="IPv6">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="Ethernet">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="Wi-Fi">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="Thread">
-        <mandatoryConform/>
-      </conditionRequirement>
-    </deviceType>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="ManagedAclAllowed">
-        <optionalConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0035" name="Thread Network Diagnostics" side="server">
       <mandatoryConform/>
@@ -131,4 +104,35 @@ Davis, CA 95616, USA
       <optionalConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <deviceType deviceTypeName="Base Device Type" location="device">
+      <conditionRequirements>
+        <conditionRequirement name="IP">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="IPv4">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="IPv6">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="Ethernet">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="Wi-Fi">
+          <mandatoryConform/>
+        </conditionRequirement>
+        <conditionRequirement name="Thread">
+          <mandatoryConform/>
+        </conditionRequirement>
+      </conditionRequirements>
+    </deviceType>
+    <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node" location="root">
+      <conditionRequirements>
+        <conditionRequirement name="ManagedAclAllowed">
+          <optionalConform/>
+        </conditionRequirement>
+      </conditionRequirements>
+    </deviceType>
+  </composedDeviceTypes>
 </deviceType>

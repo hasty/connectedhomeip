@@ -119,7 +119,27 @@ Davis, CA 95616, USA
     </cluster>
   </clusters>
   <composedDeviceTypes>
-    <deviceType deviceTypeId="0x0510" deviceTypeName="Electrical Sensor">
+    <deviceType deviceTypeId="0x050D" deviceTypeName="Device Energy Management" location="device">
+      <optionalConform/>
+      <clusterRequirements>
+        <cluster id="0x0098" name="Device Energy Management">
+          <mandatoryConform/>
+          <features>
+            <feature code="PFR">
+              <mandatoryConform/>
+            </feature>
+            <feature code="PA">
+              <optionalConform choice="a" max="1"/>
+            </feature>
+            <feature code="PRA">
+              <optionalConform choice="a" max="1"/>
+            </feature>
+          </features>
+        </cluster>
+      </clusterRequirements>
+    </deviceType>
+    <deviceType deviceTypeId="0x0510" deviceTypeName="Electrical Sensor" location="device">
+      <describedConform/>
       <clusterRequirements>
         <cluster id="0x0090" name="Electrical Power Measurement">
           <mandatoryConform/>
@@ -129,59 +149,11 @@ Davis, CA 95616, USA
         </cluster>
       </clusterRequirements>
     </deviceType>
-  </composedDeviceTypes>
-  <composedDeviceTypes>
-    <cluster id="0x0003" name="Identify" side="server">
+    <deviceType deviceTypeId="0x0011" deviceTypeName="Power Source" location="device">
       <optionalConform/>
-    </cluster>
-    <cluster id="0x0063" name="Thermostat Mode" side="server">
-      <optionalConform>
-        <greaterOrEqualTerm>
-          <revision value="current"/>
-          <revision value="2"/>
-        </greaterOrEqualTerm>
-      </optionalConform>
-      <attributes>
-        <attribute code="0x0002" name="StartUpMode">
-          <disallowConform/>
-        </attribute>
-        <attribute code="0x0000" name="SupportedModes">
-          <mandatoryConform/>
-          <constraint>
-            <desc/>
-          </constraint>
-        </attribute>
-      </attributes>
-    </cluster>
-    <cluster id="0x0094" name="Water Heater Management" side="server">
-      <mandatoryConform/>
-    </cluster>
-    <cluster id="0x0096" name="Demand Response Load Control" side="server">
-      <optionalConform>
-        <greaterOrEqualTerm>
-          <revision value="current"/>
-          <revision value="3"/>
-        </greaterOrEqualTerm>
-      </optionalConform>
-    </cluster>
-    <cluster id="0x009E" name="Water Heater Mode" side="server">
-      <mandatoryConform/>
-    </cluster>
-    <cluster id="0x0201" name="Thermostat" side="server">
-      <mandatoryConform/>
-      <features>
-        <feature code="HEAT">
-          <mandatoryConform/>
-        </feature>
-      </features>
-    </cluster>
-    <cluster id="0x0204" name="Thermostat User Interface Configuration" side="server">
-      <optionalConform>
-        <greaterOrEqualTerm>
-          <revision value="current"/>
-          <revision value="2"/>
-        </greaterOrEqualTerm>
-      </optionalConform>
-    </cluster>
+    </deviceType>
+    <deviceType deviceTypeId="0x0302" deviceTypeName="Temperature Sensor" location="child">
+      <optionalConform/>
+    </deviceType>
   </composedDeviceTypes>
 </deviceType>

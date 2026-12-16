@@ -66,30 +66,17 @@ Davis, CA 95616, USA
   <conditions>
     <condition name="AccessDevice" summary="The device grant access to a secured building or restricted area."/>
   </conditions>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="GroupcastListenerCond">
-        <otherwiseConform>
-          <mandatoryConform>
-            <andTerm>
-              <notTerm>
-                <condition name="AccessDevice"/>
-              </notTerm>
-              <condition name="Active"/>
-            </andTerm>
-          </mandatoryConform>
-          <optionalConform>
-            <notTerm>
-              <condition name="AccessDevice"/>
-            </notTerm>
-          </optionalConform>
-        </otherwiseConform>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0003" name="Identify" side="server">
       <mandatoryConform/>
+    </cluster>
+    <cluster id="0x001D" name="Descriptor" side="server">
+      <mandatoryConform/>
+      <features>
+        <feature code="TAGLIST">
+          <mandatoryConform/>
+        </feature>
+      </features>
     </cluster>
     <cluster id="0x0102" name="Window Covering" side="server">
       <disallowConform/>
@@ -108,4 +95,36 @@ Davis, CA 95616, USA
       <disallowConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <deviceType deviceTypeId="0x0231" deviceTypeName="Closure Panel" location="child">
+      <optionalConform/>
+    </deviceType>
+    <deviceType deviceTypeId="0x000A" deviceTypeName="Door Lock" location="child">
+      <optionalConform/>
+    </deviceType>
+    <deviceType deviceTypeId="0x0100" deviceTypeName="On/Off Light" allowSuperset="true" location="child">
+      <optionalConform/>
+    </deviceType>
+    <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node" location="root">
+      <conditionRequirements>
+        <conditionRequirement name="GroupcastListenerCond">
+          <otherwiseConform>
+            <mandatoryConform>
+              <andTerm>
+                <notTerm>
+                  <condition name="AccessDevice"/>
+                </notTerm>
+                <condition name="Active"/>
+              </andTerm>
+            </mandatoryConform>
+            <optionalConform>
+              <notTerm>
+                <condition name="AccessDevice"/>
+              </notTerm>
+            </optionalConform>
+          </otherwiseConform>
+        </conditionRequirement>
+      </conditionRequirements>
+    </deviceType>
+  </composedDeviceTypes>
 </deviceType>

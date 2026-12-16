@@ -71,4 +71,12 @@ Davis, CA 95616, USA
       <mandatoryConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <deviceType deviceTypeId="0x0022" deviceTypeName="Speaker" location="child">
+      <optionalConform/>
+      <constraint>
+        <max value="1"/>
+      </constraint>
+    </deviceType>
+  </composedDeviceTypes>
 </deviceType>

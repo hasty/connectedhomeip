@@ -241,44 +241,6 @@ Davis, CA 95616, USA
         </mandatoryConform>
         <optionalConform/>
       </otherwiseConform>
-      <features>
-        <feature code="TSC">
-          <otherwiseConform>
-            <mandatoryConform>
-              <condition name="TimeSyncWithClientCond"/>
-            </mandatoryConform>
-            <optionalConform choice="a" more="true" min="1">
-              <orTerm>
-                <condition name="TLSCertificatesCond"/>
-                <condition name="TLSClientCond"/>
-              </orTerm>
-            </optionalConform>
-            <optionalConform/>
-          </otherwiseConform>
-        </feature>
-        <feature code="NTPC">
-          <otherwiseConform>
-            <mandatoryConform>
-              <condition name="TimeSyncWithNTPCCond"/>
-            </mandatoryConform>
-            <optionalConform choice="a" more="true" min="1">
-              <orTerm>
-                <condition name="TLSCertificatesCond"/>
-                <condition name="TLSClientCond"/>
-              </orTerm>
-            </optionalConform>
-            <optionalConform/>
-          </otherwiseConform>
-        </feature>
-        <feature code="TZ">
-          <otherwiseConform>
-            <mandatoryConform>
-              <condition name="TimeSyncWithTZCond"/>
-            </mandatoryConform>
-            <optionalConform/>
-          </otherwiseConform>
-        </feature>
-      </features>
     </cluster>
     <cluster id="0x003C" name="Administrator Commissioning" side="server">
       <quality singleton="true"/>
@@ -370,4 +332,14 @@ Davis, CA 95616, USA
       </otherwiseConform>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <deviceType deviceTypeId="0x0011" deviceTypeName="Power Source" location="device">
+      <otherwiseConform>
+        <mandatoryConform>
+          <condition name="PowerSourceCond"/>
+        </mandatoryConform>
+        <optionalConform/>
+      </otherwiseConform>
+    </deviceType>
+  </composedDeviceTypes>
 </deviceType>
