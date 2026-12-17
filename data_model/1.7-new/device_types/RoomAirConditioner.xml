@@ -66,13 +66,6 @@ Davis, CA 95616, USA
     <revision revision="5" summary="Added Thermostat Mode cluster"/>
   </revisionHistory>
   <classification class="simple" scope="endpoint"/>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="GroupcastListenerCond">
-        <optionalConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0003" name="Identify" side="server">
       <mandatoryConform/>
@@ -137,4 +130,23 @@ Davis, CA 95616, USA
       <optionalConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <children>
+      <deviceType deviceTypeId="0x0307" deviceTypeName="Humidity Sensor">
+        <optionalConform/>
+      </deviceType>
+      <deviceType deviceTypeId="0x0302" deviceTypeName="Temperature Sensor">
+        <optionalConform/>
+      </deviceType>
+    </children>
+    <root>
+      <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node">
+        <conditionRequirements>
+          <conditionRequirement name="GroupcastListenerCond">
+            <optionalConform/>
+          </conditionRequirement>
+        </conditionRequirements>
+      </deviceType>
+    </root>
+  </composedDeviceTypes>
 </deviceType>

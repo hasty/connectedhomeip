@@ -65,16 +65,6 @@ Davis, CA 95616, USA
     <revision revision="4" summary="Added Groupcast condition requirement"/>
   </revisionHistory>
   <classification class="simple" scope="endpoint"/>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="TimeSyncCond">
-        <optionalConform/>
-      </conditionRequirement>
-      <conditionRequirement name="GroupcastSenderCond">
-        <optionalConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0004" name="Groups" side="client">
       <optionalConform/>
@@ -86,4 +76,18 @@ Davis, CA 95616, USA
       <mandatoryConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <root>
+      <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node">
+        <conditionRequirements>
+          <conditionRequirement name="TimeSyncCond">
+            <optionalConform/>
+          </conditionRequirement>
+          <conditionRequirement name="GroupcastSenderCond">
+            <optionalConform/>
+          </conditionRequirement>
+        </conditionRequirements>
+      </deviceType>
+    </root>
+  </composedDeviceTypes>
 </deviceType>

@@ -66,18 +66,15 @@ Davis, CA 95616, USA
   <conditions>
     <condition name="AccessDevice" summary="The device grant access to a secured building or restricted area."/>
   </conditions>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="GroupcastListenerCond">
-        <optionalConform>
-          <notTerm>
-            <condition name="AccessDevice"/>
-          </notTerm>
-        </optionalConform>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
+    <cluster id="0x001D" name="Descriptor" side="server">
+      <mandatoryConform/>
+      <features>
+        <feature code="TAGLIST">
+          <mandatoryConform/>
+        </feature>
+      </features>
+    </cluster>
     <cluster id="0x0102" name="Window Covering" side="server">
       <disallowConform/>
     </cluster>
@@ -95,4 +92,19 @@ Davis, CA 95616, USA
       </features>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <root>
+      <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node">
+        <conditionRequirements>
+          <conditionRequirement name="GroupcastListenerCond">
+            <optionalConform>
+              <notTerm>
+                <condition name="AccessDevice"/>
+              </notTerm>
+            </optionalConform>
+          </conditionRequirement>
+        </conditionRequirements>
+      </deviceType>
+    </root>
+  </composedDeviceTypes>
 </deviceType>

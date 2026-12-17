@@ -65,13 +65,6 @@ Davis, CA 95616, USA
     <revision revision="4" summary="Added optional Temperature Controlled Cabinet Topology cluster"/>
   </revisionHistory>
   <classification class="simple" scope="endpoint"/>
-  <conditionRequirements>
-    <deviceType id="0x0071" name="Temperature Controlled Cabinet">
-      <conditionRequirement name="Cooler">
-        <mandatoryConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0003" name="Identify" side="server">
       <optionalConform/>
@@ -112,4 +105,19 @@ Davis, CA 95616, USA
       </optionalConform>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <children>
+      <deviceType deviceTypeId="0x0071" deviceTypeName="Temperature Controlled Cabinet">
+        <mandatoryConform/>
+        <constraint>
+          <min value="1"/>
+        </constraint>
+        <conditionRequirements>
+          <conditionRequirement name="Cooler">
+            <mandatoryConform/>
+          </conditionRequirement>
+        </conditionRequirements>
+      </deviceType>
+    </children>
+  </composedDeviceTypes>
 </deviceType>

@@ -68,6 +68,14 @@ Davis, CA 95616, USA
     <condition name="AuxiliarySwitch" summary="The tariff contains information about controlling auxiliary switches"/>
   </conditions>
   <clusters>
+    <cluster id="0x001D" name="Descriptor" side="server">
+      <mandatoryConform/>
+      <features>
+        <feature code="TAGLIST">
+          <mandatoryConform/>
+        </feature>
+      </features>
+    </cluster>
     <cluster id="0x0095" name="Commodity Price" side="server">
       <optionalConform choice="a" more="true" min="1">
         <condition name="ActiveTariff"/>
@@ -92,4 +100,26 @@ Davis, CA 95616, USA
       </features>
     </cluster>
   </clusters>
+  <tagRequirements>
+    <tag namespace="Commodity Tariff Chronology" namespaceId="0x000B" tag="Current" tagId="0x0000">
+      <mandatoryConform>
+        <condition name="ActiveTariff"/>
+      </mandatoryConform>
+    </tag>
+    <tag namespace="Commodity Tariff Commodity" namespaceId="0x000D" tag="ElectricalEnergy" tagId="0x0000">
+      <mandatoryConform/>
+    </tag>
+  </tagRequirements>
+  <composedDeviceTypes>
+    <children>
+      <deviceType deviceTypeId="0x0520" deviceTypeName="Auxiliary Load Switch">
+        <mandatoryConform>
+          <condition name="AuxiliarySwitch"/>
+        </mandatoryConform>
+        <constraint>
+          <min value="1"/>
+        </constraint>
+      </deviceType>
+    </children>
+  </composedDeviceTypes>
 </deviceType>

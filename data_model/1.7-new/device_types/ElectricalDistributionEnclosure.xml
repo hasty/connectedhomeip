@@ -79,4 +79,32 @@ Davis, CA 95616, USA
       <optionalConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <children>
+      <deviceType deviceTypeId="0x0515" deviceTypeName="Arc Fault Circuit Interrupter">
+        <optionalConform choice="a" more="true" min="1"/>
+        <constraint>
+          <min value="1"/>
+        </constraint>
+      </deviceType>
+      <deviceType deviceTypeId="0x0516" deviceTypeName="Electrical Circuit Breaker">
+        <optionalConform choice="a" more="true" min="1"/>
+        <constraint>
+          <min value="1"/>
+        </constraint>
+      </deviceType>
+      <deviceType deviceTypeId="0x0518" deviceTypeName="Electrical Surge Protector">
+        <optionalConform choice="a" more="true" min="1"/>
+        <constraint>
+          <min value="1"/>
+        </constraint>
+      </deviceType>
+      <deviceType deviceTypeId="0x0519" deviceTypeName="Residual Current Circuit Breaker">
+        <optionalConform choice="a" more="true" min="1"/>
+        <constraint>
+          <min value="1"/>
+        </constraint>
+      </deviceType>
+    </children>
+  </composedDeviceTypes>
 </deviceType>

@@ -63,25 +63,6 @@ Davis, CA 95616, USA
     <revision revision="2" summary="Addition of Generic Switch"/>
   </revisionHistory>
   <classification class="simple" scope="endpoint"/>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="TLSCertificatesCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="PowerSourceCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="TimeSyncWithNTPCCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="TimeSyncWithClientCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-      <conditionRequirement name="TimeSyncWithTZCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0003" name="Identify" side="server">
       <optionalConform/>
@@ -119,4 +100,45 @@ Davis, CA 95616, USA
       <optionalConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <children>
+      <deviceType deviceTypeId="0x000F" deviceTypeName="Generic Switch">
+        <mandatoryConform/>
+        <constraint>
+          <min value="1"/>
+        </constraint>
+        <clusterRequirements>
+          <cluster id="0x003B" name="Switch">
+            <mandatoryConform/>
+            <features>
+              <feature code="MS">
+                <mandatoryConform/>
+              </feature>
+            </features>
+          </cluster>
+        </clusterRequirements>
+      </deviceType>
+    </children>
+    <root>
+      <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node">
+        <conditionRequirements>
+          <conditionRequirement name="TLSCertificatesCond">
+            <mandatoryConform/>
+          </conditionRequirement>
+          <conditionRequirement name="PowerSourceCond">
+            <mandatoryConform/>
+          </conditionRequirement>
+          <conditionRequirement name="TimeSyncWithNTPCCond">
+            <mandatoryConform/>
+          </conditionRequirement>
+          <conditionRequirement name="TimeSyncWithClientCond">
+            <mandatoryConform/>
+          </conditionRequirement>
+          <conditionRequirement name="TimeSyncWithTZCond">
+            <mandatoryConform/>
+          </conditionRequirement>
+        </conditionRequirements>
+      </deviceType>
+    </root>
+  </composedDeviceTypes>
 </deviceType>

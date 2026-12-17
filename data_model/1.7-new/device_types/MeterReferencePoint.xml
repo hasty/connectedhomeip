@@ -65,16 +65,61 @@ Davis, CA 95616, USA
   <conditions>
     <condition name="ElectricalEnergy" summary="See description below."/>
   </conditions>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="TimeSyncCond">
-        <mandatoryConform/>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0003" name="Identify" side="server">
       <mandatoryConform/>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <children>
+      <deviceType deviceTypeId="0x0513" deviceTypeName="Electrical Energy Tariff">
+        <optionalConform choice="a" more="true" min="1">
+          <condition name="ElectricalEnergy"/>
+        </optionalConform>
+        <constraint>
+          <min value="1"/>
+        </constraint>
+        <clusterRequirements>
+          <cluster id="0x0700" name="Commodity Tariff">
+            <otherwiseConform>
+              <mandatoryConform>
+                <condition name="AuxiliarySwitch"/>
+              </mandatoryConform>
+              <optionalConform choice="a" more="true" min="1"/>
+            </otherwiseConform>
+            <attributes>
+              <attribute code="0x0001" name="TariffUnit">
+                <mandatoryConform/>
+                <constraint>
+                  <allowed>
+                    <orTerm>
+                      <operand value="kWh"/>
+                      <operand value="kVAh"/>
+                    </orTerm>
+                  </allowed>
+                </constraint>
+              </attribute>
+            </attributes>
+          </cluster>
+        </clusterRequirements>
+      </deviceType>
+      <deviceType deviceTypeId="0x0514" deviceTypeName="Electrical Meter">
+        <optionalConform choice="a" more="true" min="1">
+          <condition name="ElectricalEnergy"/>
+        </optionalConform>
+        <constraint>
+          <min value="1"/>
+        </constraint>
+      </deviceType>
+    </children>
+    <root>
+      <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node">
+        <conditionRequirements>
+          <conditionRequirement name="TimeSyncCond">
+            <mandatoryConform/>
+          </conditionRequirement>
+        </conditionRequirements>
+      </deviceType>
+    </root>
+  </composedDeviceTypes>
 </deviceType>

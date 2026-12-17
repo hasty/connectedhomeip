@@ -86,4 +86,11 @@ Davis, CA 95616, USA
       </otherwiseConform>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <utility>
+      <deviceType deviceTypeId="0x0019" deviceTypeName="Secondary Network Interface">
+        <optionalConform/>
+      </deviceType>
+    </utility>
+  </composedDeviceTypes>
 </deviceType>

@@ -67,18 +67,6 @@ Davis, CA 95616, USA
     <revision revision="6" summary="Added optional Dynamic Lighting"/>
   </revisionHistory>
   <classification superset="Color Temperature Light" class="simple" scope="endpoint"/>
-  <conditionRequirements>
-    <deviceType id="0x0016" name="Root Node">
-      <conditionRequirement name="GroupcastListenerCond">
-        <mandatoryConform>
-          <greaterOrEqualTerm>
-            <revision value="current"/>
-            <revision value="5"/>
-          </greaterOrEqualTerm>
-        </mandatoryConform>
-      </conditionRequirement>
-    </deviceType>
-  </conditionRequirements>
   <clusters>
     <cluster id="0x0003" name="Identify" side="server">
       <mandatoryConform/>
@@ -188,4 +176,20 @@ Davis, CA 95616, USA
       </optionalConform>
     </cluster>
   </clusters>
+  <composedDeviceTypes>
+    <root>
+      <deviceType deviceTypeId="0x0016" deviceTypeName="Root Node">
+        <conditionRequirements>
+          <conditionRequirement name="GroupcastListenerCond">
+            <mandatoryConform>
+              <greaterOrEqualTerm>
+                <revision value="current"/>
+                <revision value="5"/>
+              </greaterOrEqualTerm>
+            </mandatoryConform>
+          </conditionRequirement>
+        </conditionRequirements>
+      </deviceType>
+    </root>
+  </composedDeviceTypes>
 </deviceType>
